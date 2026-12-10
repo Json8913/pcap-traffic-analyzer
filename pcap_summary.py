@@ -3,6 +3,7 @@
 
 import argparse
 from collections import Counter
+import json
 
 from scapy.all import IP, IPv6, TCP, UDP, DNS, rdpcap
 
@@ -20,6 +21,8 @@ def main() -> None:
     parser.add_argument("pcap", help="path to a PCAP or PCAPNG file you are authorised to inspect")
     parser.add_argument("--top", type=int, default=10,
                         help="number of endpoint pairs and DNS names to show (default: 10)")
+    parser.add_argument("--json", action="store_true",
+                        help="write the summary as JSON instead of formatted text")
     args = parser.parse_args()
     if args.top < 1:
         parser.error("--top must be at least 1")
@@ -50,6 +53,23 @@ def main() -> None:
                 if isinstance(query, bytes):
                     query = query.decode(errors="replace")
                 dns_queries[str(query).rstrip(".")] += 1
+
+    if args.json:
+        summary = {
+            "packets": len(packets),
+            "protocols": dict(protocols),
+            "dns_packets": dns_packets,
+            "top_endpoint_pairs": [
+                {"endpoint_pair": pair, "packets": count}
+                for pair, count in endpoints.most_common(args.top)
+            ],
+            "top_dns_queries": [
+                {"name": name, "count": count}
+                for name, count in dns_queries.most_common(args.top)
+            ],
+        }
+        print(json.dumps(summary, indent=2, sort_keys=True))
+        return
 
     print(f"Packets: {len(packets)}")
     print("Protocols:")
