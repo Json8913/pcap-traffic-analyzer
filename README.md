@@ -10,6 +10,14 @@ python3 make_sample_pcap.py
 python3 pcap_summary.py sample.pcap --top 5
 ```
 
+Run `python3 pcap_summary.py sample.pcap --top 5 --json` to emit the same summary as JSON, suitable for piping into tools such as `jq`:
+
+```sh
+python3 pcap_summary.py sample.pcap --json | jq '.top_dns_queries'
+```
+
+The JSON includes the packet count, protocol counts, DNS packet count, and the top endpoint pairs and DNS queries. Text output remains the default.
+
 Run `python3 gui.py` for the Tkinter app.
 
 ## Example
@@ -17,7 +25,3 @@ Run `python3 gui.py` for the Tkinter app.
 ![Summary of the generated packet capture](screenshots/pcap-analyzer-demo.png)
 
 The generated capture has four packets: three TCP packets and one UDP DNS query for `example.test`.
-
-## What I'd improve
-
-Add JSON export and clearer errors for damaged captures.
