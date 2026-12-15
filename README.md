@@ -1,5 +1,7 @@
 # PCAP Traffic Analyzer
 
+[![Tests](https://github.com/Json8913/pcap-traffic-analyzer/actions/workflows/checks.yml/badge.svg?branch=main)](https://github.com/Json8913/pcap-traffic-analyzer/actions/workflows/checks.yml)
+
 I built this Python tool to summarise saved packet captures. It counts transport protocols and lists endpoint pairs and DNS queries. Use captures you have permission to inspect.
 
 ## Run it
